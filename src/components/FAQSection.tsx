@@ -1,9 +1,16 @@
 import { useState } from "react";
 
-// FAQ Accordion Component
+/**
+ * FAQ Accordion Component with expandable question-answer pairs
+ * Features:
+ * - Click to expand/collapse individual FAQs
+ * - Email newsletter signup form integrated below FAQs
+ */
 export const FAQSection: React.FC = () => {
+  // Track which FAQ item is currently expanded
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  // FAQ data array
   const faqs = [
     {
       question: 'What is the purpose of a laser cutter for sheet metal?',

@@ -27,15 +27,20 @@ const SectionSkeleton: React.FC<{ height?: string }> = ({ height = "400px" }) =>
   </div>
 );
 
-// Main App Component
+/**
+ * Main App Component - Orchestrates page layout with code splitting
+ * Uses React.lazy() for below-the-fold sections to improve initial page load performance
+ * Critical sections (Header, Hero) load immediately, others load on-demand with skeleton loaders
+ */
 const App: React.FC = () => {
   return (
     <div className="bg-[url('/images/noise.svg')]">
-      {/* Critical components - loaded immediately */}
+      {/* Critical components - loaded immediately for fast above-the-fold rendering */}
       <Header />
       <HeroSection />
       
-      {/* Below-the-fold components - lazy loaded */}
+      {/* Below-the-fold sections use lazy loading with Suspense for better performance */}
+      {/* Displays animated skeleton while component loads */}
       <Suspense fallback={<SectionSkeleton height="500px" />}>
         <TechnicalSpecs />
       </Suspense>

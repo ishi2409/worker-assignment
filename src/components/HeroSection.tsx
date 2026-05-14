@@ -7,9 +7,14 @@ interface ImageItem {
   alt: string;
 }
 
-// Hero Section Component
+/**
+ * Hero Section Component with image carousel and zoom functionality
+ * Features:
+ * - Image carousel with previous/next navigation and thumbnail selection
+ * - Image magnifier zoom on hover for detailed product views
+ */
 export const HeroSection: React.FC = () => {
-  // Image gallery
+  // Image gallery array for carousel
   const images: ImageItem[] = [
     { id: 1, url: '/images/hero_first_image.png', alt: 'HDPE Pipes - View 1' },
     { id: 2, url: '/images/hero_second_image.jpg', alt: 'Pipeline Infrastructure - View 2' },
@@ -37,22 +42,28 @@ export const HeroSection: React.FC = () => {
     setCurrentImageIndex(index);
   };
 
-  // Zoom functionality
+  // Zoom functionality - enables image magnifier on hover
   const handleMouseEnter = () => {
+    // Show zoom overlay and magnifier glass when user hovers
     setZoomStyle({ display: 'block', backgroundPosition: 'center' });
     setMagnifierPos({ ...magnifierPos, display: 'flex' });
   };
 
+  // Calculate zoom position based on mouse coordinates
   const handleMouseMove = (e: React.MouseEvent<HTMLImageElement>) => {
     const img = e.currentTarget;
     const rect = img.getBoundingClientRect();
+    // Calculate percentage position of mouse relative to image dimensions
     const x = ((e.clientX - rect.left) / img.width) * 100;
     const y = ((e.clientY - rect.top) / img.height) * 100;
 
+    // Update zoom background position to follow cursor
     setZoomStyle({ display: 'block', backgroundPosition: `${x}% ${y}%` });
+    // Position magnifier glass around cursor (offset by 50px for centering)
     setMagnifierPos({ display: 'flex', top: e.clientY - 50, left: e.clientX - 50 });
   };
 
+  // Hide zoom overlay when mouse leaves image
   const handleMouseLeave = () => {
     setZoomStyle({ display: 'none', backgroundPosition: 'center' });
     setMagnifierPos({ display: 'none', top: 0, left: 0 });

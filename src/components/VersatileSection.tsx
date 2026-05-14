@@ -1,9 +1,17 @@
 import { useRef } from "react";
 
-// Versatile Applications Carousel
+/**
+ * Versatile Applications Section - Horizontal carousel showcasing product use cases
+ * Features:
+ * - Smooth scrolling carousel with left/right navigation buttons
+ * - Application cards with background images and text overlays
+ * - Shows industry-specific use cases and applications
+ */
 export const VersatileSection: React.FC = () => {
+  // Reference for managing carousel scroll behavior
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // Smooth scroll handler for carousel navigation
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
       const scrollAmount = 340;
@@ -14,6 +22,7 @@ export const VersatileSection: React.FC = () => {
     }
   };
 
+  // Array of application items with titles and descriptions
   const items = [
     { title: 'Fishnet Manufacturing', desc: 'High-performance twisting solutions for packaging yarn, strapping materials, and reinforcement threads used in modern packaging applications.' },
     { title: 'Fishnet Manufacturing', desc: 'High-performance twisting solutions for packaging yarn, strapping materials, and reinforcement threads used in modern packaging applications.' },

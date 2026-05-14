@@ -9,9 +9,16 @@ interface ManufacturingStep {
   image: string;
 }
 
+/**
+ * HDPE Manufacturing Process Section - Step-by-step visualization of pipe production
+ * Allows users to navigate through 6 manufacturing stages with detailed descriptions and features
+ * Interactive component that switches views based on selected step
+ */
 export const HDPESection: React.FC = () => {
+  // Track currently displayed manufacturing step
   const [currentStep, setCurrentStep] = useState<number>(0);
 
+  // Array of manufacturing steps from raw material to final marking
   const steps: ManufacturingStep[] = [
     {
       id: 1,

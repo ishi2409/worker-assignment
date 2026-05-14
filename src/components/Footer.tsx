@@ -1,8 +1,17 @@
-// Footer Component
+/**
+ * Footer Component - Website footer with company branding, navigation links, and contact info
+ * Includes:
+ * - Company logo and tagline
+ * - Navigation links (About, Products, Categories)
+ * - Contact information (address, phone, email)
+ * - Social media links
+ * - Legal links (Privacy Policy, Terms of Service)
+ */
 export const Footer: React.FC = () => {
   return (
     <footer className="px-4 lg:px-[60px] xl:px-[100px] pt-12 lg:pt-20 xl:pt-[100px]">
       <div className="max-w-[1240px] mx-auto">
+        {/* Company branding section */}
         <div className="p-6 lg:p-8 bg-white border border-[#CFD1D4] rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-5">
           <img src="/images/footer_mobile_logo.svg" alt="logo" />
           <p className="font-urbanist font-semibold text-base lg:text-2xl leading-[120%] text-center lg:text-left text-[#0D0D0D] lg:max-w-[344px]">
@@ -10,6 +19,7 @@ export const Footer: React.FC = () => {
           </p>
         </div>
 
+        {/* Navigation and contact information grid */}
         <div className="mt-15 flex flex-col lg:flex-row gap-6 lg:justify-between">
           <div className="flex flex-col gap-4 lg:w-[158px]">
             <p className="font-inter font-semibold text-xs text-[#0D0D0D]">About Us</p>

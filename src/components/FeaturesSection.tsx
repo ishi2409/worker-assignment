@@ -1,5 +1,9 @@
-// Features Section
+/**
+ * Features Section - Displays key product benefits in a grid layout
+ * Renders 6 feature cards with icons, titles, and descriptions
+ */
 export const FeaturesSection: React.FC = () => {
+  // Array of feature objects with icons and descriptions
   const features = [
     {
       icon: 'Bag.svg',

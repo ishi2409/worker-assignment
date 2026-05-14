@@ -1,7 +1,13 @@
 import { useState } from "react";
 
-// Contact Form Component
+/**
+ * Contact Form Component - Collects user inquiries and generates custom quotes
+ * Features:
+ * - Form inputs for name, company, email, and phone number
+ * - Direct contact information displayed alongside form
+ */
 export const ContactSection: React.FC = () => {
+  // Form state management for user inputs
   const [formData, setFormData] = useState({
     fullName: '',
     companyName: '',
@@ -9,6 +15,7 @@ export const ContactSection: React.FC = () => {
     phone: ''
   });
 
+  // Handle form submission - logs data and would send to backend
   const handleSubmit = () => {
     console.log('Form submitted:', formData);
   };

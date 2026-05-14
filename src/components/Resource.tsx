@@ -5,7 +5,13 @@ interface ResourceItem {
   format: string;
 }
 
+/**
+ * Resources & Downloads Section - Provides access to technical documentation
+ * Offers PDF downloads for installation manuals, maintenance guides, and specifications
+ * Helps customers make informed decisions about HDPE pipe solutions
+ */
 export const ResourcesSection: React.FC = () => {
+  // Array of downloadable resources with titles and formats
   const resources: ResourceItem[] = [
     {
       title: 'HDPE Pipe Installation Manual',

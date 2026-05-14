@@ -8,9 +8,15 @@ interface Testimonial {
   profileTitle: string;
 }
 
+/**
+ * Performance/Testimonials Section - Horizontal scrollable carousel of customer testimonials
+ * Shows customer success stories and product benefits from real use cases
+ */
 export const PerformanceSection: React.FC = () => {
+  // Reference for managing carousel scroll behavior
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // Array of customer testimonials with profiles
   const testimonials: Testimonial[] = [
     {
       image: '/images/performance.svg',

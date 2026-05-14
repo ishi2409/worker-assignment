@@ -1,16 +1,25 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-// Header Component
+/**
+ * Header Component with sticky navigation
+ * Features:
+ * - Sticky positioning that activates when user scrolls past the hero section
+ * - Responsive mobile menu with click-outside detection
+ * - Body scroll prevention when mobile menu is open
+ */
 export const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
   const lastScrollY = useRef(0);
 
+  // Monitor scroll position to toggle sticky header behavior
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
+      // Activate sticky header after scrolling past 1/4 of viewport height
       if (currentScrollY > window.innerHeight / 4) {
+        // Make sticky only when scrolling down, not up
         if (currentScrollY > lastScrollY.current) {
           setIsSticky(true);
         } else {
@@ -27,7 +36,7 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-    // Close menu when clicking outside
+  // Handle closing mobile menu when clicking outside of it
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent): void => {
       const target = event.target as HTMLElement;
@@ -38,7 +47,7 @@ export const Header: React.FC = () => {
 
     if (isMenuOpen) {
       document.addEventListener('mousedown', handleClickOutside);
-      // Prevent body scroll when menu is open
+      // Prevent body scroll when menu is open to improve UX
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';

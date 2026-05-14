@@ -6,7 +6,13 @@ interface SolutionCard {
   image: string;
 }
 
+/**
+ * Solutions Section - Showcases product offerings in card format
+ * Displays HDPE fittings, installation services, and heating pipes
+ * Each card has an image, title, and description
+ */
 export const SolutionsSection: React.FC = () => {
+  // Array of solution offerings
   const solutions: SolutionCard[] = [
     {
       title: 'HDPE Fittings & Accessories',

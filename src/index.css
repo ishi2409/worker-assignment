@@ -1,20 +1,25 @@
+/* Import Google Fonts for Inter (body text) and Urbanist (headings) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap');
 
-
+/* Import Tailwind CSS utility classes and components */
 @import "tailwindcss";
 
+/* Root element styling - applies to entire application */
 :root {
+  /* Set fallback font family with Inter as primary, Urbanist as secondary */
   font-family: "Inter", "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
+  /* Optimize font rendering for better visual quality */
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Make all buttons have pointer cursor for better UX */
 button {
   cursor: pointer;
 }

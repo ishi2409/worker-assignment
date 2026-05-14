@@ -1,5 +1,10 @@
-// Technical Specifications Component
+/**
+ * Technical Specifications Component - Displays product specifications in a table format
+ * Includes parameters like pipe diameters, pressure ratings, operating temperatures, etc.
+ * Dark theme background for visual contrast
+ */
 export const TechnicalSpecs: React.FC = () => {
+  // Technical specifications data array
   const specs = [
     { param: 'Pipe Diameter Range', spec: '20mm to 1600mm (3/4" to 63")' },
     { param: 'Pressure Ratings', spec: 'PN 2.5, PN 4, PN 6, PN 8, PN 10, PN 12.5, PN 16' },
