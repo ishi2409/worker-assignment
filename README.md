@@ -1,6 +1,3 @@
-
-# Gushwork Technical Assignment
-
 A modern, responsive landing page built with React, TypeScript, and Tailwind CSS showcasing HDPE pipes and industrial solutions.
 
 ## 🚀 Tech Stack
